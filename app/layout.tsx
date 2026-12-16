@@ -25,20 +25,30 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Primus Proof of Assets | Privacy-Preserving Balance Attestations',
+  title: 'Primus Proof of Assets — Private zkTLS Asset Verification',
   description:
-    'Connect a Web2 financial or exchange account and generate a zero-knowledge zkTLS proof that your asset tier meets a threshold without revealing your exact balance.',
+    'Prove your account assets meet a threshold without revealing your balance, powered by Primus zkTLS.',
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+  },
   openGraph: {
-    title: 'Primus Proof of Assets',
+    title: 'Primus Proof of Assets — Private zkTLS Asset Verification',
     description:
-      'Prove your asset tier without exposing your balance using Primus zkTLS.',
+      'Prove your account assets meet a threshold without revealing your balance, powered by Primus zkTLS.',
     type: 'website',
+    images: [
+      {
+        url: '/logo.svg',
+        alt: 'Primus Proof of Assets',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Primus Proof of Assets',
+    title: 'Primus Proof of Assets — Private zkTLS Asset Verification',
     description:
-      'Prove your asset tier without exposing your balance using Primus zkTLS.',
+      'Prove your account assets meet a threshold without revealing your balance, powered by Primus zkTLS.',
+    images: ['/logo.svg'],
   },
 };
 

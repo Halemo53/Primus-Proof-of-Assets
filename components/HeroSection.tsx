@@ -7,6 +7,7 @@ import { ArrowDown, ArrowRight, EyeOff, Loader2, Lock, ShieldCheck } from 'lucid
 import { ASSET_TIERS } from '@/lib/tiers';
 import type { TierId } from '@/lib/types';
 import { useWallet } from '@/hooks/useWallet';
+import { Logo } from './Logo';
 
 export function HeroSection() {
   const [previewTier, setPreviewTier] = useState<TierId>('silver');
@@ -29,10 +30,12 @@ export function HeroSection() {
     <section className="border-b border-slate-200 bg-white">
       <div className="max-w-6xl mx-auto px-6 py-16 lg:py-22 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 space-y-6">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <span>Primus zkTLS Core SDK</span>
-            <span aria-hidden="true">·</span>
-            <span>Zero-Knowledge Balance Attestations</span>
+          <div className="flex items-center gap-3.5">
+            <Logo variant="light" size="xl" showText={false} />
+            <div className="flex flex-col text-xs font-medium text-slate-500">
+              <span className="text-slate-900 font-semibold">Primus zkTLS Core SDK</span>
+              <span>Zero-Knowledge Balance Attestations</span>
+            </div>
           </div>
 
           <h1

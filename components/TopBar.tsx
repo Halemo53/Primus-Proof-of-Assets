@@ -8,6 +8,7 @@ import {
   truncateWalletAddress,
   useWallet,
 } from '@/hooks/useWallet';
+import { Logo } from './Logo';
 
 export function TopBar() {
   const pathname = usePathname();
@@ -53,9 +54,10 @@ export function TopBar() {
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
         <Link
           href="/"
-          className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 rounded-sm"
+          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 rounded-sm"
+          aria-label="Primus Proof of Assets Home"
         >
-          Primus Proof of Assets
+          <Logo variant="light" size="md" showText hideTextOnMobile />
         </Link>
 
         <nav

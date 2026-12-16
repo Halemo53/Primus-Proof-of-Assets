@@ -1,15 +1,14 @@
 import Link from 'next/link';
+import { Logo } from './Logo';
 
 export function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white mt-24">
       <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div className="space-y-1">
-          <p className="font-display text-sm font-semibold text-slate-900">
-            Primus Proof of Assets
-          </p>
+        <div className="space-y-2">
+          <Logo variant="light" size="sm" showText />
           <p className="text-xs text-slate-500">
-            Privacy-preserving Web2 balance verification built on the Primus zkTLS Core SDK.
+            Private, verifiable asset proofs powered by Primus zkTLS.
           </p>
         </div>
 

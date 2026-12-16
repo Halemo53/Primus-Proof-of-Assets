@@ -42,6 +42,7 @@ import {
 } from '@/hooks/useWallet';
 import { useProofHistory } from './ProofContext';
 import { TierBadge } from './TierBadge';
+import { Logo } from './Logo';
 
 const EVM_ADDRESS_REGEX = /^0x[a-fA-F0-9]{40}$/;
 
@@ -800,6 +801,18 @@ export function ProofStudio() {
                   transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                   className="space-y-5"
                 >
+                  <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div className="flex items-center gap-2">
+                      <Logo variant="light" size="sm" showText={false} />
+                      <span className="text-xs font-semibold text-slate-900">
+                        Primus Proof of Assets
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-mono text-slate-500">
+                      Attestation Certificate
+                    </span>
+                  </div>
+
                   <TierBadge tierId={generatedProof.tierId} />
 
                   <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-emerald-900">
