@@ -1,0 +1,6 @@
+{
+  "name": "Primus Proof of Assets",
+  "description": "Privacy-preserving account asset verification powered by Primus zkTLS. Prove balance thresholds without revealing your exact balance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
