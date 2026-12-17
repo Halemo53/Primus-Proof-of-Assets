@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+:root {
+  --brand-orange: #f97316;
+  --brand-orange-hover: #ea580c;
+  --brand-orange-accessible: #c2410c;
+  --brand-orange-tint: #fff7ed;
+  --brand-orange-tint-strong: #ffedd5;
+  --brand-orange-glow: rgba(249, 115, 22, 0.35);
+}
+
 @theme inline {
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;

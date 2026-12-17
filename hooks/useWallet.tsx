@@ -10,6 +10,7 @@ import React, {
   useSyncExternalStore,
 } from 'react';
 import { AlertCircle, CheckCircle2, X } from 'lucide-react';
+import type { Eip1193Provider, Eip6963ProviderDetail } from '@/types/ethereum';
 
 export const BNB_CHAIN_ID_HEX = '0x38';
 
@@ -47,6 +48,36 @@ export interface WalletContextValue {
 
 const WalletContext = createContext<WalletContextValue | null>(null);
 
+// Module-level EIP-6963 registry to avoid window.ethereum multi-wallet collisions
+const discoveredEip6963Providers: Eip6963ProviderDetail[] = [];
+
+function resolveInjectedProvider(): Eip1193Provider | undefined {
+  if (typeof window === 'undefined') return undefined;
+
+  if (discoveredEip6963Providers.length > 0) {
+    const metamask = discoveredEip6963Providers.find(
+      (item) =>
+        item.info.rdns === 'io.metamask' ||
+        item.info.name.toLowerCase().includes('metamask') ||
+        item.provider.isMetaMask
+    );
+    if (metamask) return metamask.provider;
+    return discoveredEip6963Providers[0].provider;
+  }
+
+  try {
+    const eth = window.ethereum;
+    if (!eth) return undefined;
+    if (Array.isArray(eth.providers) && eth.providers.length > 0) {
+      const metamask = eth.providers.find((p) => p && p.isMetaMask);
+      return metamask ?? eth.providers[0];
+    }
+    return eth;
+  } catch {
+    return undefined;
+  }
+}
+
 function extractRpcErrorCode(err: unknown): number | undefined {
   if (!err || typeof err !== 'object') return undefined;
   const record = err as {
@@ -62,12 +93,37 @@ function extractRpcErrorCode(err: unknown): number | undefined {
 
 function subscribeProviderAvailability(callback: () => void): () => void {
   if (typeof window === 'undefined') return () => {};
+
+  const handleEip6963 = (event: Event) => {
+    const customEvent = event as CustomEvent<Eip6963ProviderDetail>;
+    const detail = customEvent.detail;
+    if (detail?.provider && detail?.info?.uuid) {
+      const exists = discoveredEip6963Providers.some(
+        (p) => p.info.uuid === detail.info.uuid
+      );
+      if (!exists) {
+        discoveredEip6963Providers.push(detail);
+        callback();
+      }
+    }
+  };
+
   window.addEventListener('ethereum#initialized', callback);
-  return () => window.removeEventListener('ethereum#initialized', callback);
+  window.addEventListener('eip6963:announceProvider', handleEip6963);
+  try {
+    window.dispatchEvent(new Event('eip6963:requestProvider'));
+  } catch {
+    // Ignore dispatch errors
+  }
+
+  return () => {
+    window.removeEventListener('ethereum#initialized', callback);
+    window.removeEventListener('eip6963:announceProvider', handleEip6963);
+  };
 }
 
 function getProviderSnapshot(): boolean {
-  return typeof window !== 'undefined' && typeof window.ethereum !== 'undefined';
+  return Boolean(resolveInjectedProvider());
 }
 
 function getProviderServerSnapshot(): boolean {
@@ -116,6 +172,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const manuallyDisconnectedRef = useRef<boolean>(false);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeProviderRef = useRef<Eip1193Provider | null>(null);
 
   const showToast = useCallback(
     (message: string, variant: ToastState['variant'] = 'info') => {
@@ -131,14 +188,14 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
-    const ethereum = typeof window !== 'undefined' ? window.ethereum : undefined;
+    const ethereum = resolveInjectedProvider();
     if (!ethereum) {
       return;
     }
+    activeProviderRef.current = ethereum;
 
     let cancelled = false;
 
-    // Non-intrusive check for already-authorized accounts
     if (!manuallyDisconnectedRef.current) {
       Promise.all([
         ethereum.request<string[]>({ method: 'eth_accounts' }),
@@ -151,9 +208,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
             setChainId(typeof currentChain === 'string' ? currentChain : null);
           }
         })
-        .catch(() => {
-          // Ignore silent check errors
-        });
+        .catch(() => {});
     }
 
     const handleAccountsChanged = (accountsArg: unknown) => {
@@ -180,27 +235,28 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    ethereum.on('accountsChanged', handleAccountsChanged);
-    ethereum.on('chainChanged', handleChainChanged);
+    ethereum.on?.('accountsChanged', handleAccountsChanged);
+    ethereum.on?.('chainChanged', handleChainChanged);
 
     return () => {
       cancelled = true;
-      ethereum.removeListener('accountsChanged', handleAccountsChanged);
-      ethereum.removeListener('chainChanged', handleChainChanged);
+      ethereum.removeListener?.('accountsChanged', handleAccountsChanged);
+      ethereum.removeListener?.('chainChanged', handleChainChanged);
       if (toastTimerRef.current) {
         clearTimeout(toastTimerRef.current);
       }
     };
-  }, []);
+  }, [hasProvider]);
 
   const connect = useCallback(async (): Promise<string | null> => {
-    const ethereum = typeof window !== 'undefined' ? window.ethereum : undefined;
+    const ethereum = activeProviderRef.current ?? resolveInjectedProvider();
     if (!ethereum) {
       setError(
         'No Web3 wallet detected. Please install MetaMask or another EIP-1193 wallet.'
       );
       return null;
     }
+    activeProviderRef.current = ethereum;
 
     setIsConnecting(true);
     setError(null);
@@ -255,7 +311,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, [showToast]);
 
   const switchToBNBChain = useCallback(async (): Promise<boolean> => {
-    const ethereum = typeof window !== 'undefined' ? window.ethereum : undefined;
+    const ethereum = activeProviderRef.current ?? resolveInjectedProvider();
     if (!ethereum) {
       setError(
         'No Web3 wallet detected. Please install MetaMask or another EIP-1193 wallet.'

@@ -198,7 +198,7 @@ export function VerifyProofClient() {
             {isGeneratingSample ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
             ) : (
-              <Sparkles className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
+              <Sparkles className="w-3.5 h-3.5 text-orange-600" aria-hidden="true" />
             )}
             <span>Load Sample Valid Proof</span>
           </button>
@@ -246,7 +246,7 @@ export function VerifyProofClient() {
               value={proofInput}
               onChange={(e) => setProofInput(e.target.value)}
               placeholder='Paste a PrimusProofPackage JSON object here ({ "version": "1.0", "proofHash": "0x...", "attestation": { ... } })'
-              className="w-full rounded-lg border border-slate-300 bg-slate-950 text-slate-100 p-4 font-mono text-xs leading-relaxed focus:outline-none focus:border-blue-700"
+              className="w-full rounded-lg border border-slate-300 bg-slate-950 text-slate-100 p-4 font-mono text-xs leading-relaxed focus:outline-none focus:border-orange-600 focus:ring-3 focus:ring-orange-500/35"
             />
 
             <div className="flex items-center justify-between gap-4">
@@ -258,7 +258,7 @@ export function VerifyProofClient() {
                 type="button"
                 onClick={() => runVerification(proofInput)}
                 disabled={isVerifying}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-orange-600 rounded-lg hover:bg-orange-700 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-orange-500/35"
               >
                 {isVerifying ? (
                   <>
@@ -290,7 +290,7 @@ export function VerifyProofClient() {
                       setProofInput(json);
                       runVerification(json);
                     }}
-                    className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border border-slate-200 hover:border-blue-700 text-left text-xs transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border border-slate-200 hover:border-orange-600 text-left text-xs transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="font-semibold text-slate-900 shrink-0">
@@ -341,7 +341,7 @@ export function VerifyProofClient() {
 
             {isVerifying && (
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-8 flex items-center justify-center gap-3 text-sm text-slate-700">
-                <Loader2 className="w-5 h-5 text-blue-700 animate-spin" aria-hidden="true" />
+                <Loader2 className="w-5 h-5 text-orange-600 animate-spin" aria-hidden="true" />
                 <span>Recomputing Keccak256 digest &amp; recovering signer...</span>
               </div>
             )}

@@ -13,13 +13,13 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-6 text-xs text-slate-600">
-          <Link href="/#verify-studio" className="hover:text-slate-900 transition-colors whitespace-nowrap">
+          <Link href="/#verify-studio" className="hover:text-orange-700 transition-colors whitespace-nowrap">
             Generate Proof
           </Link>
-          <Link href="/verify" className="hover:text-slate-900 transition-colors whitespace-nowrap">
+          <Link href="/verify" className="hover:text-orange-700 transition-colors whitespace-nowrap">
             Verify Proof
           </Link>
-          <Link href="/contracts" className="hover:text-slate-900 transition-colors whitespace-nowrap">
+          <Link href="/contracts" className="hover:text-orange-700 transition-colors whitespace-nowrap">
             BNB Testnet Verifier
           </Link>
           <span aria-hidden="true" className="text-slate-300">·</span>

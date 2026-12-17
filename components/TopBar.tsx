@@ -27,8 +27,8 @@ export function TopBar() {
   const navLinkClass = (active: boolean) =>
     `text-sm font-medium transition-colors whitespace-nowrap shrink-0 pb-0.5 border-b ${
       active
-        ? 'text-slate-900 border-blue-700'
-        : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-300'
+        ? 'text-slate-900 border-orange-600'
+        : 'text-slate-600 border-transparent hover:text-orange-700 hover:border-orange-300'
     }`;
 
   const scrollToStudio = () => {
@@ -54,7 +54,7 @@ export function TopBar() {
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
         <Link
           href="/"
-          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 rounded-sm"
+          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600 rounded-sm"
           aria-label="Primus Proof of Assets Home"
         >
           <Logo variant="light" size="md" showText hideTextOnMobile />
@@ -80,17 +80,17 @@ export function TopBar() {
 
         <div className="flex items-center shrink-0">
           {isConnected && address ? (
-            <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs whitespace-nowrap shrink-0">
-              <Wallet className="w-3.5 h-3.5 text-blue-700 shrink-0" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-orange-200 bg-orange-50/70 text-xs whitespace-nowrap shrink-0">
+              <Wallet className="w-3.5 h-3.5 text-orange-600 shrink-0" aria-hidden="true" />
               <span className="font-mono font-semibold text-slate-900 tabular-nums">
                 {truncateWalletAddress(address)}
               </span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span aria-hidden="true" className="text-orange-200">·</span>
               {isChainMismatch ? (
                 <button
                   type="button"
                   onClick={switchToBNBChain}
-                  className="font-medium text-amber-800 hover:text-amber-950 underline underline-offset-2 cursor-pointer whitespace-nowrap shrink-0"
+                  className="font-medium text-orange-800 hover:text-orange-950 underline underline-offset-2 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Switch to BNB Chain
                 </button>
@@ -99,7 +99,7 @@ export function TopBar() {
                   {formatChainName(chainId)}
                 </span>
               )}
-              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span aria-hidden="true" className="text-orange-200">·</span>
               <button
                 type="button"
                 onClick={disconnect}
@@ -115,7 +115,7 @@ export function TopBar() {
               type="button"
               onClick={handleConnectAndVerify}
               disabled={isConnecting}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-70 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-orange-600 rounded-lg hover:bg-orange-700 disabled:opacity-70 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-orange-500/35"
             >
               {isConnecting ? (
                 <>

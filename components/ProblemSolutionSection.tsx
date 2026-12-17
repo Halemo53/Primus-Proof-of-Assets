@@ -5,7 +5,7 @@ export function ProblemSolutionSection() {
     <section id="problem" className="max-w-6xl mx-auto px-6 py-20 space-y-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-5 space-y-3">
-          <p className="text-xs font-medium text-blue-700">
+          <p className="text-xs font-medium text-orange-700">
             The Verification Dilemma
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
@@ -48,7 +48,7 @@ export function ProblemSolutionSection() {
       <div id="how-it-works" className="pt-12 border-t border-slate-200 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-blue-700 mb-1.5">
+            <p className="text-xs font-medium text-orange-700 mb-1.5">
               Architecture
             </p>
             <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900">
@@ -62,7 +62,7 @@ export function ProblemSolutionSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
-            <div className="text-xs font-mono font-medium text-blue-700">01. Capture TLS</div>
+            <div className="text-xs font-mono font-medium text-orange-700">01. Capture TLS</div>
             <h3 className="font-display text-base font-semibold text-slate-900">
               Authenticated Web2 Request
             </h3>
@@ -74,7 +74,7 @@ export function ProblemSolutionSection() {
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
-            <div className="text-xs font-mono font-medium text-blue-700">02. Evaluate Predicate</div>
+            <div className="text-xs font-mono font-medium text-orange-700">02. Evaluate Predicate</div>
             <h3 className="font-display text-base font-semibold text-slate-900">
               Threshold Zero-Knowledge Check
             </h3>
@@ -86,7 +86,7 @@ export function ProblemSolutionSection() {
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-3">
-            <div className="text-xs font-mono font-medium text-blue-700">03. Verify Anywhere</div>
+            <div className="text-xs font-mono font-medium text-orange-700">03. Verify Anywhere</div>
             <h3 className="font-display text-base font-semibold text-slate-900">
               Portable ECDSA Attestation
             </h3>
@@ -100,7 +100,7 @@ export function ProblemSolutionSection() {
 
         <div className="rounded-xl border border-slate-200 bg-slate-900 text-slate-100 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <KeyRound className="w-5 h-5 text-blue-400 shrink-0" aria-hidden="true" />
+            <KeyRound className="w-5 h-5 text-orange-400 shrink-0" aria-hidden="true" />
             <p className="text-xs sm:text-sm text-slate-300">
               Session tokens and exact USD balances are excluded from every generated proof artifact.
             </p>

@@ -107,7 +107,7 @@ export default function ContractsPage() {
         <div className="lg:col-span-7 rounded-xl border border-slate-200 bg-white overflow-hidden">
           <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
-              <FileCode2 className="w-4 h-4 text-blue-700" aria-hidden="true" />
+              <FileCode2 className="w-4 h-4 text-orange-600" aria-hidden="true" />
               <span className="font-mono">contracts/PrimusAssetTierVerifier.sol</span>
             </div>
             <button
@@ -154,7 +154,7 @@ export default function ContractsPage() {
                   <button
                     type="button"
                     onClick={handleCopyCalldata}
-                    className="inline-flex items-center gap-1 text-blue-700 hover:text-blue-900 font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1 text-orange-700 hover:text-orange-800 font-medium cursor-pointer"
                   >
                     {copiedCalldata ? (
                       <>
@@ -181,7 +181,7 @@ export default function ContractsPage() {
                 </p>
                 <Link
                   href="/#verify-studio"
-                  className="inline-flex items-center px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors"
+                  className="inline-flex items-center px-3.5 py-2 text-xs font-semibold text-white bg-orange-600 rounded-lg hover:bg-orange-700 transition-colors"
                 >
                   Go to Proof Studio
                 </Link>

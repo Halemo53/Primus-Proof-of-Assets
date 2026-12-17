@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ProofProvider } from '@/components/ProofContext';
@@ -64,8 +65,24 @@ export default function RootLayout({
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-blue-700 selection:text-white"
+        className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-orange-600 selection:text-white"
       >
+        <Script id="eip1193-extension-guard" strategy="beforeInteractive">
+          {`(function () {
+            if (typeof window === 'undefined') return;
+            window.addEventListener('error', function (event) {
+              var msg = (event && event.message) || '';
+              var src = (event && event.filename) || '';
+              if (
+                msg.indexOf('Cannot redefine property: ethereum') !== -1 &&
+                (src.indexOf('chrome-extension://') === 0 || src.indexOf('moz-extension://') === 0 || src === '')
+              ) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+              }
+            }, true);
+          })();`}
+        </Script>
         <WalletProvider>
           <ProofProvider>
             <TopBar />

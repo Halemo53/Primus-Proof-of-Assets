@@ -33,7 +33,7 @@ export function HeroSection() {
           <div className="flex items-center gap-3.5">
             <Logo variant="light" size="xl" showText={false} />
             <div className="flex flex-col text-xs font-medium text-slate-500">
-              <span className="text-slate-900 font-semibold">Primus zkTLS Core SDK</span>
+              <span className="text-orange-700 font-semibold">Primus zkTLS Core SDK</span>
               <span>Zero-Knowledge Balance Attestations</span>
             </div>
           </div>
@@ -57,7 +57,7 @@ export function HeroSection() {
               type="button"
               onClick={handleStartFlow}
               disabled={isConnecting}
-              className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-70 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-white bg-orange-600 rounded-lg hover:bg-orange-700 disabled:opacity-70 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-orange-500/35"
             >
               {isConnecting ? (
                 <>
@@ -74,7 +74,7 @@ export function HeroSection() {
 
             <Link
               href="/verify"
-              className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-slate-700 hover:text-orange-700 transition-colors whitespace-nowrap shrink-0"
             >
               <span>Verify an existing proof</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function HeroSection() {
                     onClick={() => setPreviewTier(tier.id)}
                     className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       previewTier === tier.id
-                        ? 'bg-blue-700 text-white'
+                        ? 'bg-orange-600 text-white'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -134,7 +134,7 @@ export function HeroSection() {
                 <div className="pl-4 flex items-center justify-between gap-4">
                   <span>
                     <span className="text-slate-400">&quot;totalAssetsUSD&quot;: </span>
-                    <span className="text-amber-300 blur-[4px] select-none" aria-label="Redacted private balance">
+                    <span className="text-orange-300 blur-[4px] select-none" aria-label="Redacted private balance">
                       18432.55
                     </span>
                   </span>
@@ -175,7 +175,7 @@ export function HeroSection() {
                 </div>
                 <div className="flex justify-between gap-4">
                   <span className="text-slate-400">attCondition</span>
-                  <span className="text-emerald-300 tabular-nums">
+                  <span className="text-orange-300 tabular-nums">
                     &gt;= ${activeTier.thresholdUSD.toLocaleString('en-US')}
                   </span>
                 </div>
